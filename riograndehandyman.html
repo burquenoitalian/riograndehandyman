@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rio Grande Handyman LLC – Albuquerque, NM</title>
+  <meta name="description" content="Rio Grande Handyman LLC – Albuquerque's trusted handyman for drywall, painting, flooring, plumbing, electrical, landscaping, trash removal, and power washing." />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0f1f2e;
+      --dark:       #1a2d3f;
+      --teal:       #1abc9c;
+      --teal-dark:  #148f77;
+      --orange:     #e07b39;
+      --orange-dark:#c0622a;
+      --sand:       #f5f0e8;
+      --white:      #ffffff;
+      --gray:       #6b7280;
+      --light-gray: #f3f4f6;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: #1f2937; background: #fff; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      background: rgba(15,31,46,0.97); backdrop-filter: blur(8px);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-icon {
+      width: 42px; height: 42px; background: var(--teal);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .nav-logo-text { font-family: 'Montserrat', sans-serif; color: #fff; line-height: 1.1; }
+    .nav-logo-text span { display: block; font-size: 14px; font-weight: 900; letter-spacing: 0.5px; }
+    .nav-logo-text small { font-size: 10px; color: var(--teal); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--orange); color: #fff !important;
+      padding: 9px 20px; border-radius: 6px; font-weight: 700 !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--orange-dark) !important; color: #fff !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { width: 26px; height: 2px; background: #fff; border-radius: 2px; transition: all .3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 68px; left: 0; right: 0;
+      background: var(--navy); padding: 1.5rem 2rem; flex-direction: column; gap: 1.2rem;
+      z-index: 999; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f1f2e 0%, #1a3a4a 50%, #0d2233 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 100px 2rem 60px;
+      text-align: center;
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(26,188,156,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(224,123,57,0.1) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.01) 40px, rgba(255,255,255,0.01) 41px);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(26,188,156,0.15); border: 1px solid rgba(26,188,156,0.3);
+      color: var(--teal); padding: 6px 16px; border-radius: 50px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge::before { content: '📍'; }
+    .hero-content { position: relative; z-index: 1; max-width: 780px; }
+    .hero-content h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900; color: #fff;
+      line-height: 1.1; margin-bottom: 1rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .hero-content h1 span { color: var(--teal); }
+    .hero-slogan {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: #94a3b8; margin-bottom: 2rem; line-height: 1.6; font-style: italic;
+    }
+    .hero-slogan strong { color: #e2e8f0; font-style: normal; }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+    .btn-primary {
+      background: var(--orange); color: #fff; padding: 16px 36px;
+      border-radius: 8px; text-decoration: none; font-weight: 700;
+      font-size: 16px; transition: all .25s; border: none; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(224,123,57,0.4);
+    }
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(224,123,57,0.5); }
+    .btn-secondary {
+      background: transparent; color: #fff; padding: 16px 36px;
+      border-radius: 8px; text-decoration: none; font-weight: 600;
+      font-size: 16px; border: 2px solid rgba(255,255,255,0.3); transition: all .25s; cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+    .hero-stats { display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap; }
+    .hero-stat { text-align: center; }
+    .hero-stat-num { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 900; color: var(--teal); }
+    .hero-stat-label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 90px 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--teal);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif; font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800; color: var(--navy); margin-bottom: 1rem; line-height: 1.2;
+    }
+    .section-subtitle { font-size: 1.05rem; color: var(--gray); max-width: 600px; line-height: 1.7; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--sand); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .service-card {
+      background: #fff; border-radius: 14px; padding: 2rem 1.5rem;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07); transition: all .3s;
+      border: 1px solid rgba(0,0,0,0.05); text-align: center;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); border-color: var(--teal); }
+    .service-icon {
+      width: 64px; height: 64px; background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 28px; margin: 0 auto 1rem;
+    }
+    .service-card h3 { font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+    .service-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.6; }
+
+    /* ── WHY US ── */
+    #why { background: var(--navy); }
+    #why .section-title { color: #fff; }
+    #why .section-subtitle { color: #94a3b8; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .why-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 1.75rem 1.5rem; transition: all .3s;
+    }
+    .why-card:hover { background: rgba(26,188,156,0.1); border-color: rgba(26,188,156,0.3); }
+    .why-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .why-card h3 { font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+    .why-card p { font-size: 0.88rem; color: #94a3b8; line-height: 1.6; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--light-gray); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .testimonial-card {
+      background: #fff; border-radius: 14px; padding: 2rem;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07); border: 1px solid rgba(0,0,0,0.05);
+      transition: all .3s;
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.1); }
+    .stars { color: #f59e0b; font-size: 1.1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testimonial-text { font-size: 0.95rem; color: #374151; line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif; font-weight: 800; color: #fff; font-size: 15px;
+    }
+    .author-info strong { display: block; font-size: 0.9rem; color: var(--navy); font-weight: 700; }
+    .author-info span { font-size: 0.8rem; color: var(--gray); }
+
+    /* ── GALLERY ── */
+    #gallery { background: #fff; }
+    .gallery-intro { margin-bottom: 2.5rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .gallery-item {
+      position: relative; border-radius: 12px; overflow: hidden;
+      aspect-ratio: 4/3; background: var(--light-gray);
+      cursor: pointer; transition: transform .3s;
+    }
+    .gallery-item:hover { transform: scale(1.02); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-placeholder {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+      color: #9ca3af; font-size: 13px; background: #f9fafb;
+      border: 2px dashed #d1d5db; border-radius: 12px;
+    }
+    .gallery-placeholder span { font-size: 2rem; }
+    .gallery-upload-area {
+      border: 2px dashed var(--teal); border-radius: 12px; padding: 2.5rem;
+      text-align: center; background: rgba(26,188,156,0.03);
+      cursor: pointer; transition: all .25s;
+    }
+    .gallery-upload-area:hover { background: rgba(26,188,156,0.08); border-color: var(--teal-dark); }
+    .gallery-upload-area .upload-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .gallery-upload-area h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+    .gallery-upload-area p { font-size: 0.875rem; color: var(--gray); }
+    .gallery-upload-area .upload-btn {
+      display: inline-block; margin-top: 1rem; background: var(--teal); color: #fff;
+      padding: 10px 24px; border-radius: 7px; font-weight: 600; font-size: 14px;
+      cursor: pointer; border: none; transition: background .2s;
+    }
+    .gallery-upload-area .upload-btn:hover { background: var(--teal-dark); }
+    #gallery-file-input { display: none; }
+    .gallery-remove {
+      position: absolute; top: 8px; right: 8px; background: rgba(220,38,38,0.85);
+      color: #fff; border: none; border-radius: 50%; width: 28px; height: 28px;
+      cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .2s;
+    }
+    .gallery-item:hover .gallery-remove { opacity: 1; }
+
+    /* ── LIGHTBOX ── */
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 9000;
+      background: rgba(0,0,0,0.92); align-items: center; justify-content: center;
+    }
+    #lightbox.active { display: flex; }
+    #lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 8px; object-fit: contain; }
+    #lightbox-close {
+      position: absolute; top: 20px; right: 28px; background: none; border: none;
+      color: #fff; font-size: 2.5rem; cursor: pointer; line-height: 1;
+    }
+
+    /* ── CTA BANNER ── */
+    #cta-banner {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+      padding: 70px 2rem; text-align: center;
+    }
+    #cta-banner h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; color: #fff; margin-bottom: 0.75rem; }
+    #cta-banner p { font-size: 1.1rem; color: rgba(255,255,255,0.85); margin-bottom: 2rem; }
+    .btn-cta-white {
+      background: #fff; color: var(--orange); padding: 16px 40px;
+      border-radius: 8px; text-decoration: none; font-weight: 800;
+      font-size: 17px; transition: all .25s; display: inline-block;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .btn-cta-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.25); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--sand); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+    .contact-info h3 { font-family: 'Montserrat', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 1.5rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 0.85rem; margin-bottom: 1.25rem; }
+    .contact-item-icon {
+      width: 42px; height: 42px; background: var(--teal); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .contact-item-text strong { display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray); font-weight: 600; }
+    .contact-item-text span { font-size: 0.95rem; color: var(--navy); font-weight: 500; }
+    .contact-form { background: #fff; border-radius: 16px; padding: 2.5rem; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .contact-form h3 { font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--navy); margin-bottom: 0.4rem; }
+    .contact-form p { font-size: 0.9rem; color: var(--gray); margin-bottom: 1.75rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: #374151; margin-bottom: 0.4rem; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 12px 14px; border: 1.5px solid #e5e7eb;
+      border-radius: 8px; font-family: 'Open Sans', sans-serif; font-size: 0.95rem;
+      color: #1f2937; background: #fafafa; transition: border-color .2s, box-shadow .2s; outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(26,188,156,0.12); background: #fff; }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      width: 100%; background: var(--orange); color: #fff; border: none;
+      padding: 15px; border-radius: 8px; font-size: 16px; font-weight: 700;
+      cursor: pointer; transition: all .25s; font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.3px;
+    }
+    .form-submit:hover { background: var(--orange-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(224,123,57,0.35); }
+    .form-note { font-size: 0.8rem; color: var(--gray); text-align: center; margin-top: 0.75rem; }
+    #form-success {
+      display: none; background: rgba(26,188,156,0.1); border: 1.5px solid var(--teal);
+      border-radius: 10px; padding: 1.5rem; text-align: center; color: var(--teal-dark);
+      font-weight: 600; margin-top: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); color: #94a3b8;
+      padding: 50px 2rem 30px; text-align: center;
+    }
+    .footer-logo { font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 900; color: #fff; margin-bottom: 0.5rem; }
+    .footer-logo span { color: var(--teal); }
+    .footer-tagline { font-size: 0.875rem; color: #64748b; margin-bottom: 1.5rem; }
+    .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .footer-links a { color: #94a3b8; text-decoration: none; font-size: 0.875rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--teal); }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 1.5rem 0; }
+    .footer-copy { font-size: 0.8rem; color: #4b5563; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 70px 1.25rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-stats { gap: 1.5rem; }
+      .contact-form { padding: 1.75rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">🔧</div>
+    <div class="nav-logo-text">
+      <span>Rio Grande</span>
+      <small>Handyman LLC</small>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Free Quote</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#testimonials" onclick="closeMenu()">Reviews</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#contact" onclick="closeMenu()">Get a Free Quote</a>
+</div>
+
+<!-- ═══════════════════════════════════════════ HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Albuquerque, New Mexico</div>
+    <h1>Rio Grande<br /><span>Handyman LLC</span></h1>
+    <p class="hero-slogan">
+      <strong>"Your Home Deserves the Best —<br />We Show Up, We Fix It, We Do It Right."</strong>
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">📞 Get a Free Quote</a>
+      <a href="#services" class="btn-secondary">See Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">500+</div>
+        <div class="hero-stat-label">Jobs Completed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">8</div>
+        <div class="hero-stat-label">Services Offered</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5★</div>
+        <div class="hero-stat-label">Average Rating</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">ABQ</div>
+        <div class="hero-stat-label">Locally Owned</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <span class="section-label">What We Do</span>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-subtitle">From quick repairs to full projects, we've got Albuquerque homeowners covered. Licensed, reliable, and ready to work.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏗️</div>
+        <h3>Drywall Repair</h3>
+        <p>Holes, cracks, water damage — we patch and finish drywall to a flawless result, matched to your existing texture.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Painting</h3>
+        <p>Interior and exterior painting with clean lines, proper prep, and premium finishes that last for years.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪵</div>
+        <h3>Flooring</h3>
+        <p>Tile, hardwood, laminate, or vinyl — we install, repair, and refinish floors that look great and hold up.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚿</div>
+        <h3>Plumbing</h3>
+        <p>Leaky faucets, clogged drains, fixture installs — fast, clean plumbing fixes you can count on.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Electrical Work</h3>
+        <p>Outlet installs, switch repairs, fixture replacements, and minor electrical work done safely and correctly.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌵</div>
+        <h3>Landscaping</h3>
+        <p>Lawn care, xeriscape maintenance, trimming, and cleanup — we keep your yard looking sharp year-round.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🗑️</div>
+        <h3>Trash Removal</h3>
+        <p>Old furniture, construction debris, junk piles — we haul it all away fast so you don't have to.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💦</div>
+        <h3>Power Washing</h3>
+        <p>Driveways, sidewalks, fences, patios, and siding blasted clean with professional-grade equipment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <span class="section-label" style="color: var(--teal);">Why Choose Us</span>
+    <h2 class="section-title">The Rio Grande Difference</h2>
+    <p class="section-subtitle">We're not a faceless contractor. We're your neighbors — and we treat your home like it's our own.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">✅</div>
+        <h3>Locally Owned & Operated</h3>
+        <p>Born and raised in Albuquerque. We care about this community because it's ours too.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💬</div>
+        <h3>Clear Communication</h3>
+        <p>We show up on time, explain the work, and keep you informed every step of the way.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h3>Fair, Honest Pricing</h3>
+        <p>Free estimates, no surprise fees. You know the cost before any work begins.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🛡️</div>
+        <h3>Quality Guaranteed</h3>
+        <p>We stand behind our work. If something's not right, we make it right — no questions asked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <span class="section-label">Happy Clients</span>
+    <h2 class="section-title">What Albuquerque Homeowners Are Saying</h2>
+    <p class="section-subtitle">Don't take our word for it — here's what our customers have to say after we've been to their homes.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Rio Grande Handyman fixed a big drywall mess in our hallway and repainted the whole room. You can't even tell there was ever a problem. Incredibly professional and finished ahead of schedule. Will absolutely call them again."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MR</div>
+          <div class="author-info">
+            <strong>Maria R.</strong>
+            <span>Northeast Albuquerque</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"We had them do power washing and landscaping cleanup before we listed our house. The curb appeal transformation was unbelievable. The place looked brand new. Our realtor was shocked. Highly recommend!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JT</div>
+          <div class="author-info">
+            <strong>James T.</strong>
+            <span>Rio Rancho</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Called them for a plumbing issue under the sink and they came out the next morning. Fixed it fast, cleaned up after themselves, and charged exactly what they quoted. Honest, reliable, and just good people. That's hard to find."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SC</div>
+          <div class="author-info">
+            <strong>Sandra C.</strong>
+            <span>South Valley ABQ</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"They installed new flooring in our kitchen and living room — looks absolutely amazing. Great attention to detail and they were respectful of our home the entire time. Price was very fair for the quality of work."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">DM</div>
+          <div class="author-info">
+            <strong>David M.</strong>
+            <span>Corrales, NM</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Got a quote the same day I called, they started within two days, and the trash removal job was done in a few hours. They cleared out an entire garage worth of junk. Stress-free experience from start to finish."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">LG</div>
+          <div class="author-info">
+            <strong>Linda G.</strong>
+            <span>Nob Hill, ABQ</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The electrical outlet work they did in our garage was clean, safe, and exactly what we needed. They explained everything as they went, which I really appreciated. Truly a business that takes pride in their craft."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RV</div>
+          <div class="author-info">
+            <strong>Robert V.</strong>
+            <span>Los Lunas, NM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <span class="section-label">Our Work</span>
+    <h2 class="section-title">Project Gallery</h2>
+    <p class="section-subtitle gallery-intro">See the quality for yourself. Upload your own project photos below — this gallery is yours to fill.</p>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Placeholder tiles shown before images are uploaded -->
+      <div class="gallery-item" id="placeholder-1">
+        <div class="gallery-placeholder"><span>🏗️</span>Drywall Repair</div>
+      </div>
+      <div class="gallery-item" id="placeholder-2">
+        <div class="gallery-placeholder"><span>🎨</span>Painting</div>
+      </div>
+      <div class="gallery-item" id="placeholder-3">
+        <div class="gallery-placeholder"><span>🪵</span>Flooring</div>
+      </div>
+      <div class="gallery-item" id="placeholder-4">
+        <div class="gallery-placeholder"><span>💦</span>Power Washing</div>
+      </div>
+    </div>
+
+    <div class="gallery-upload-area" onclick="document.getElementById('gallery-file-input').click()">
+      <div class="upload-icon">📸</div>
+      <h4>Add Your Project Photos</h4>
+      <p>Click or drag & drop images here to add them to the gallery</p>
+      <button class="upload-btn" type="button">Choose Photos</button>
+    </div>
+    <input type="file" id="gallery-file-input" accept="image/*" multiple />
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="Project photo" />
+</div>
+
+<!-- ═══════════════════════════════════════════ CTA BANNER -->
+<section id="cta-banner">
+  <div class="section-inner">
+    <h2>Ready to Get Started? Let's Fix It Together.</h2>
+    <p>Free estimates, no pressure. We serve all of Albuquerque and surrounding areas.</p>
+    <a href="#contact" class="btn-cta-white">Get Your Free Quote Today →</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <span class="section-label">Get In Touch</span>
+    <h2 class="section-title">Request a Free Quote</h2>
+    <p class="section-subtitle">Fill out the form and we'll get back to you within 24 hours. No obligation, no pressure.</p>
+
+    <div class="contact-layout">
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Location</strong>
+            <span>Albuquerque, New Mexico & Surrounding Areas</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <strong>Phone</strong>
+            <span><a href="tel:5059856247" style="color:var(--navy);text-decoration:none;font-weight:500;">(505) 985-6247</a></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <span><a href="mailto:nick@riograndehandyman.com" style="color:var(--navy);text-decoration:none;font-weight:500;">nick@riograndehandyman.com</a></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🌐</div>
+          <div class="contact-item-text">
+            <strong>Website</strong>
+            <span><a href="https://www.riograndehandyman.com" target="_blank" style="color:var(--navy);text-decoration:none;font-weight:500;">www.riograndehandyman.com</a></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div class="contact-item-text">
+            <strong>Hours</strong>
+            <span>Mon – Sat: 7:00 AM – 6:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Tell Us About Your Project</h3>
+        <p>We'll review your request and follow up quickly with a free estimate.</p>
+        <!-- Form submissions are sent to nick@riograndehandyman.com via formsubmit.co -->
+        <form id="contactForm" action="https://formsubmit.co/nick@riograndehandyman.com" method="POST">
+          <input type="hidden" name="_subject" value="New Quote Request – Rio Grande Handyman LLC" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name *</label>
+              <input type="text" id="fname" name="first_name" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name *</label>
+              <input type="text" id="lname" name="last_name" placeholder="Smith" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="(505) 000-0000" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@email.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed *</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Select a service...</option>
+              <option>Drywall Repair</option>
+              <option>Painting</option>
+              <option>Flooring</option>
+              <option>Plumbing</option>
+              <option>Electrical Work</option>
+              <option>Landscaping</option>
+              <option>Trash Removal</option>
+              <option>Power Washing</option>
+              <option>Multiple Services / Not Sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="address">Project Address</label>
+            <input type="text" id="address" name="address" placeholder="123 Main St, Albuquerque, NM" />
+          </div>
+          <div class="form-group">
+            <label for="message">Describe Your Project *</label>
+            <textarea id="message" name="message" placeholder="Tell us what needs to be done, any relevant details, and your preferred timeline..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send My Request →</button>
+          <p class="form-note">We respond within 24 hours. Your information is never shared.</p>
+        </form>
+        <div id="form-success">
+          ✅ Thank you! We've received your request and will be in touch within 24 hours.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ FOOTER -->
+<footer>
+  <div class="footer-logo">Rio Grande <span>Handyman</span> LLC</div>
+  <div class="footer-tagline">"Your Home Deserves the Best — We Show Up, We Fix It, We Do It Right."</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Get a Quote</a>
+  </div>
+  <hr class="footer-divider" />
+  <div class="footer-copy">© 2025 Rio Grande Handyman LLC · Albuquerque, New Mexico · (505) 985-6247 · nick@riograndehandyman.com</div>
+</footer>
+
+<script>
+  /* ── Mobile nav ── */
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  /* ── Smooth nav scroll with offset ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* ── Gallery upload ── */
+  const fileInput = document.getElementById('gallery-file-input');
+  const grid = document.getElementById('galleryGrid');
+  let placeholdersRemoved = false;
+
+  fileInput.addEventListener('change', function () {
+    if (!placeholdersRemoved) {
+      document.querySelectorAll('[id^="placeholder-"]').forEach(el => el.remove());
+      placeholdersRemoved = true;
+    }
+    Array.from(this.files).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const item = document.createElement('div');
+        item.className = 'gallery-item';
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        img.alt = 'Project photo';
+        img.onclick = () => openLightbox(e.target.result);
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'gallery-remove';
+        removeBtn.innerHTML = '✕';
+        removeBtn.onclick = (ev) => { ev.stopPropagation(); item.remove(); };
+        item.appendChild(img);
+        item.appendChild(removeBtn);
+        grid.appendChild(item);
+      };
+      reader.readAsDataURL(file);
+    });
+    fileInput.value = '';
+  });
+
+  /* Drag & drop on upload area */
+  const uploadArea = document.querySelector('.gallery-upload-area');
+  uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.style.background = 'rgba(26,188,156,0.12)'; });
+  uploadArea.addEventListener('dragleave', () => { uploadArea.style.background = ''; });
+  uploadArea.addEventListener('drop', e => {
+    e.preventDefault(); uploadArea.style.background = '';
+    const dt = e.dataTransfer;
+    if (dt.files.length) {
+      const event = new Event('change');
+      Object.defineProperty(fileInput, 'files', { value: dt.files, writable: false });
+      fileInput.dispatchEvent(event);
+    }
+  });
+
+  /* ── Lightbox ── */
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightbox').addEventListener('click', function (e) {
+    if (e.target === this) closeLightbox();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  /* ── Nav shadow on scroll ── */
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 20 ? '0 4px 24px rgba(0,0,0,0.4)' : '0 2px 20px rgba(0,0,0,0.3)';
+  });
+</script>
+</body>
+</html>
